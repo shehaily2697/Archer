@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archer Keegan | 1st Birthday &amp; Christening</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sky-soft': '#DCEAF5',
+                        'sky-mid': '#7EA8C9',
+                        'slate-blue': '#466987',
+                        'slate-dark': '#324E66',
+                        'warm-cream': '#F7F2EC',
+                        'sand': '#EFE6DA',
+                        'tan': '#C7B299',
+                        'mocha': '#6E523D',
+                        'chestnut': '#4A3525',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(
+                180deg,
+                #DCEAF5 0%,
+                #EBF3F9 18%,
+                #F7F2EC 45%,
+                #EFE6DA 78%,
+                #E5D7C6 100%
+            );
+            color: #4A3525;
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .bg-texture {
+            background-image:
+                radial-gradient(rgba(126, 168, 201, 0.18) 0.75px, transparent 0.75px),
+                radial-gradient(rgba(199, 178, 153, 0.22) 0.75px, transparent 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .arch-frame {
+            border-radius: 9999px 9999px 20px 20px;
+        }
+
+        .text-blue-brown {
+            background: linear-gradient(135deg, #466987 0%, #6E523D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-blue-brown {
+            background: linear-gradient(135deg, #466987 0%, #6E523D 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-blue-brown:hover {
+            background: linear-gradient(135deg, #324E66 0%, #4A3525 100%);
+            box-shadow: 0 12px 24px -6px rgba(70, 105, 135, 0.4);
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.55; }
+            85% { opacity: 0.55; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+        .floating-element {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatSlow linear infinite;
+        }
+
+        .sound-wave {
+            display: flex;
+            align-items: center;
+            gap: 2.5px;
+            height: 16px;
+        }
+        .sound-wave span {
+            display: block;
+            width: 3px;
+            background-color: #DCEAF5;
+            border-radius: 2px;
+            animation: wave 1.1s ease-in-out infinite;
+        }
+        .sound-wave span:nth-child(1) { height: 6px; animation-delay: 0.0s; }
+        .sound-wave span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+        .sound-wave span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+        .sound-wave span:nth-child(4) { height: 15px; animation-delay: 0.15s; }
+
+        .paused .sound-wave span {
+            animation: none;
+            height: 4px !important;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        #welcome-overlay {
+            transition: opacity 0.4s ease;
+        }
+
+        .accent-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .accent-divider::before,
+        .accent-divider::after {
+            content: '';
+            height: 1px;
+            width: 64px;
+            background: linear-gradient(90deg, transparent, #7EA8C9, #C7B299, transparent);
+        }
+
+        .slide-item {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.65s ease;
+            pointer-events: none;
+        }
+        .slide-item.active-slide {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="bg-texture antialiased selection:bg-sky-mid/30 selection:text-chestnut">
+
+    <!-- OPTIONAL MP3 OVERRIDE: place `for-this-child.mp3` next to index.html and uncomment below -->
+    <audio id="custom-mp3" src="for-this-child.mp3" loop preload="auto"></audio>
+
+    <div id="ambient-container" aria-hidden="true"></div>
+
+    <!-- WELCOME ENVELOPE OVERLAY -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-sky-soft/95 via-warm-cream/95 to-sand/95 backdrop-blur-md p-4">
+        <div class="max-w-md w-full bg-white/95 rounded-3xl shadow-2xl border border-sky-mid/40 p-8 sm:p-10 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-slate-blue via-sky-mid to-mocha pointer-events-none"></div>
+            <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-sky-mid/70 rounded-tl-lg pointer-events-none"></div>
+            <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-tan rounded-tr-lg pointer-events-none"></div>
+            <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-tan rounded-bl-lg pointer-events-none"></div>
+            <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-sky-mid/70 rounded-br-lg pointer-events-none"></div>
+
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-br from-sky-soft to-sand flex items-center justify-center text-slate-blue shadow-inner border border-white pointer-events-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3v18m-6-11h12M7.5 14.5C9 17 12 18.5 12 21c0-2.5 3-4 4.5-6.5" />
+                </svg>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.28em] text-slate-blue font-bold mb-2">You Are Cordially Invited</p>
+            <h1 class="font-display text-4xl sm:text-5xl text-chestnut mb-2">Archer Keegan</h1>
+            <p class="font-serif italic text-xl text-mocha mb-6">1st Birthday &amp; Christening</p>
+
+            <div class="accent-divider mb-6">
+                <span class="text-slate-blue text-sm">✦</span>
+            </div>
+
+            <p class="text-sm text-mocha/90 mb-8 leading-relaxed">
+                For this child we have prayed. Join us as we celebrate one blessed year and welcome Archer into the faith.
+            </p>
+
+            <button
+                id="open-invitation-btn"
+                type="button"
+                onclick="openInvitation()"
+                class="relative z-50 pointer-events-auto cursor-pointer w-full sm:w-auto px-8 py-3.5 btn-blue-brown text-white rounded-full font-sans text-sm uppercase tracking-widest font-bold shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center gap-3 mx-auto"
+            >
+                <svg class="w-5 h-5 text-sky-soft pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <span class="pointer-events-none">Open Invitation</span>
+            </button>
+            <p class="text-[11px] text-slate-blue/80 mt-4 flex items-center justify-center gap-1.5 font-medium">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                Tap to open &amp; play &ldquo;For This Child&rdquo;
+            </p>
+        </div>
+    </div>
+
+    <!-- Floating Music Player Button -->
+    <button
+        id="music-toggle"
+        type="button"
+        aria-label="Toggle Background Music - For This Child"
+        title="Play/Pause For This Child"
+        class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 btn-blue-brown text-white px-4 py-3 rounded-full shadow-2xl border border-sky-soft/60 transition-all duration-300 transform hover:scale-105 paused cursor-pointer"
+    >
+        <div class="sound-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <span id="music-status-text" class="text-xs font-bold uppercase tracking-wider">For This Child</span>
+    </button>
+
+        <!-- Sticky Top Section Tabs -->
+    <header id="top-nav" class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-sky-mid/35 shadow-sm">
+        <nav aria-label="Section navigation" class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 overflow-x-auto">
+            <a href="#home" class="font-display text-sm sm:text-base text-chestnut font-semibold whitespace-nowrap shrink-0">
+                Archer Keegan
+            </a>
+            <div class="flex items-center gap-1 sm:gap-2">
+                <a href="#home" data-nav="home" class="nav-tab px-3 py-1.5 rounded-full text-xs uppercase tracking-wider font-bold text-mocha hover:text-slate-blue hover:bg-sky-soft/60 transition whitespace-nowrap">Home</a>
+                <a href="#message" data-nav="message" class="nav-tab px-3 py-1.5 rounded-full text-xs uppercase tracking-wider font-bold text-mocha hover:text-slate-blue hover:bg-sky-soft/60 transition whitespace-nowrap">Blessing</a>
+                <a href="#gallery" data-nav="gallery" class="nav-tab px-3 py-1.5 rounded-full text-xs uppercase tracking-wider font-bold text-mocha hover:text-slate-blue hover:bg-sky-soft/60 transition whitespace-nowrap">Photos</a>
+                <a href="#details" data-nav="details" class="nav-tab px-3 py-1.5 rounded-full text-xs uppercase tracking-wider font-bold text-mocha hover:text-slate-blue hover:bg-sky-soft/60 transition whitespace-nowrap">Details</a>
+                <a href="#program" data-nav="program" class="nav-tab px-3 py-1.5 rounded-full text-xs uppercase tracking-wider font-bold text-mocha hover:text-slate-blue hover:bg-sky-soft/60 transition whitespace-nowrap">Program</a>
+                <a href="#rsvp" data-nav="rsvp" class="nav-tab px-3 py-1.5 rounded-full text-xs uppercase tracking-wider font-bold text-mocha hover:text-slate-blue hover:bg-sky-soft/60 transition whitespace-nowrap">RSVP</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-16 sm:pt-28 sm:pb-20 text-center relative scroll-mt-16">
+            <div class="max-w-5xl mx-auto w-full">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-slate-blue font-bold mb-3">
+                    For This Child We Have Prayed
+                </p>
+
+                <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight mb-2 text-blue-brown">
+                    Archer Keegan
+                </h1>
+
+                <p class="font-serif italic text-2xl sm:text-3xl text-mocha mb-4">
+                    1st Birthday &amp; Christening
+                </p>
+
+                <div class="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-white/80 backdrop-blur border border-sky-mid/50 text-slate-blue shadow-sm mb-10">
+                    <span class="w-2 h-2 rounded-full bg-sky-mid"></span>
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.22em] font-bold text-chestnut">Sunday &bull; January 31, 2027</span>
+                    <span class="w-2 h-2 rounded-full bg-tan"></span>
+                </div>
+
+                <!-- Featured Hero Photo Trio -->
+                <div class="grid grid-cols-2 md:grid-cols-12 gap-4 sm:gap-5 items-center max-w-4xl mx-auto mb-12">
+                    <div class="order-2 md:order-1 col-span-1 md:col-span-3">
+                        <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[4/5] transform -rotate-2 hover:rotate-0 transition-transform duration-500 bg-sky-soft/40 cursor-pointer gallery-item">
+                            <img src="IMG_0518.jpg" alt="Mom kissing Archer Keegan with Dad embracing them" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/480x600/DCEAF5/466987?text=IMG_0518.jpg'">
+                        </div>
+                    </div>
+
+                    <div class="order-1 md:order-2 col-span-2 md:col-span-6 relative max-w-sm sm:max-w-md mx-auto w-full">
+                        <div class="absolute -inset-3 arch-frame border-2 border-sky-mid/50 -rotate-2 pointer-events-none"></div>
+                        <div class="absolute -inset-2 arch-frame border-2 border-tan/60 rotate-1 pointer-events-none"></div>
+                        <div class="relative arch-frame overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-sky-soft/30 cursor-pointer gallery-item">
+                            <img src="IMG_0574.jpg" alt="Family portrait of Archer Keegan in blue outfits" class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105" onerror="this.src='https://placehold.co/600x750/DCEAF5/466987?text=Archer+Keegan'">
+                        </div>
+                    </div>
+
+                    <div class="order-3 md:order-3 col-span-1 md:col-span-3">
+                        <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white aspect-[4/5] transform rotate-2 hover:rotate-0 transition-transform duration-500 bg-sky-soft/40 cursor-pointer gallery-item">
+                            <img src="IMG_0522.jpg" alt="Joyful smiling Archer Keegan held by Dad and Mom" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/480x600/DCEAF5/466987?text=IMG_0522.jpg'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Countdown Timer -->
+                <div class="max-w-2xl mx-auto">
+                    <p class="text-xs uppercase tracking-[0.25em] text-slate-blue mb-4 font-bold">Counting Down to 9:00 AM &bull; Victoria, Laguna</p>
+                    <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4">
+                        <div class="bg-white/90 backdrop-blur rounded-2xl p-3 sm:p-5 shadow-md border border-sky-mid/40">
+                            <div id="cd-days" class="font-display text-2xl sm:text-4xl md:text-5xl text-slate-blue font-semibold">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-mocha mt-1 font-bold">Days</div>
+                        </div>
+                        <div class="bg-white/90 backdrop-blur rounded-2xl p-3 sm:p-5 shadow-md border border-sky-mid/30">
+                            <div id="cd-hours" class="font-display text-2xl sm:text-4xl md:text-5xl text-slate-blue/90 font-semibold">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-mocha mt-1 font-bold">Hours</div>
+                        </div>
+                        <div class="bg-white/90 backdrop-blur rounded-2xl p-3 sm:p-5 shadow-md border border-tan/50">
+                            <div id="cd-minutes" class="font-display text-2xl sm:text-4xl md:text-5xl text-mocha font-semibold">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-slate-blue mt-1 font-bold">Mins</div>
+                        </div>
+                        <div class="bg-white/90 backdrop-blur rounded-2xl p-3 sm:p-5 shadow-md border border-tan/60">
+                            <div id="cd-seconds" class="font-display text-2xl sm:text-4xl md:text-5xl text-chestnut font-semibold">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-slate-blue mt-1 font-bold">Secs</div>
+                        </div>
+                    </div>
+                    <p id="countdown-message" class="hidden mt-4 font-serif italic text-xl text-slate-blue">Today is the day we celebrate Archer Keegan!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INVITATION MESSAGE SECTION -->
+        <section id="message" class="py-16 sm:py-24 px-4 bg-white/60 backdrop-blur-sm border-y border-sky-mid/25 scroll-mt-16">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="accent-divider mb-6">
+                    <span class="text-slate-blue text-lg">☁</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl text-chestnut mb-6">A Little Blessing Turns One</h2>
+                <p class="font-serif italic text-xl sm:text-2xl text-slate-blue leading-relaxed mb-6">
+                    &ldquo;For this child I prayed, and the Lord has granted me what I asked of Him.&rdquo;
+                    <span class="block text-sm font-sans not-italic uppercase tracking-[0.2em] text-mocha/80 mt-2">1 Samuel 1:27</span>
+                </p>
+                <p class="text-mocha leading-relaxed text-base sm:text-lg max-w-2xl mx-auto mb-6">
+                    With hearts full of gratitude and joy, we warmly invite you to share in a very special milestone. As our beloved <strong class="text-chestnut font-semibold">Archer Keegan</strong> turns one, we are dedicating his life to God through the Sacrament of Holy Baptism.
+                </p>
+                <p class="text-mocha leading-relaxed text-base sm:text-lg max-w-2xl mx-auto">
+                    Your love, prayers, and presence would mean the world to our family as we celebrate this double blessing together.
+                </p>
+                <div class="accent-divider mt-8">
+                    <span class="text-tan text-sm">✦</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. COMPLETE PHOTO GALLERY SECTION -->
+        <section id="gallery" class="py-16 sm:py-24 px-4 scroll-mt-16">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-xs uppercase tracking-[0.3em] text-slate-blue font-bold mb-2">Captured Moments</p>
+                    <h2 class="font-display text-3xl sm:text-4xl text-chestnut">Sweet Memories of Archer Keegan</h2>
+                    <p class="text-sm text-mocha mt-2">Swipe, use arrows, or tap any photo to view full-screen</p>
+                </div>
+
+                <div id="slideshow-wrapper" class="relative bg-white/90 rounded-3xl p-3 sm:p-4 shadow-2xl border border-sky-mid/40">
+                    <div id="slideshow-viewport" class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden bg-sky-soft/30 select-none">
+                        <button id="slide-prev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-slate-blue hover:text-chestnut shadow-lg flex items-center justify-center transition transform hover:scale-105 cursor-pointer">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+
+                        <button id="slide-next" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 hover:bg-white text-slate-blue hover:text-chestnut shadow-lg flex items-center justify-center transition transform hover:scale-105 cursor-pointer">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+
+                        <div id="slide-counter" class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-dark/65 backdrop-blur-sm text-white text-xs font-bold tracking-widest">
+                            1 / 17
+                        </div>
+
+                        <button id="slide-autoplay-toggle" type="button" aria-label="Pause slideshow" class="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-full bg-slate-dark/65 hover:bg-slate-dark/85 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition cursor-pointer">
+                            <svg id="slide-pause-icon" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"></path>
+                            </svg>
+                            <svg id="slide-play-icon" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"></path>
+                            </svg>
+                            <span id="slide-autoplay-label">Pause</span>
+                        </button>
+
+                        <div class="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-slate-dark/75 via-slate-dark/35 to-transparent px-4 sm:px-6 pt-10 pb-4 pointer-events-none">
+                            <p id="slide-caption" class="text-white font-serif italic text-lg sm:text-xl drop-shadow text-center">Blue Skies &amp; Smiles</p>
+                        </div>
+                    </div>
+
+                    <div id="slide-dots" class="flex flex-wrap items-center justify-center gap-2 pt-4 pb-1 px-2" aria-label="Slideshow navigation"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EVENT DETAILS SECTION -->
+        <section id="details" class="py-16 sm:py-24 px-4 bg-white/55 border-y border-tan/35 scroll-mt-16">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-xs uppercase tracking-[0.3em] text-slate-blue font-bold mb-2">When &amp; Where</p>
+                    <h2 class="font-display text-3xl sm:text-4xl text-chestnut">Event Details</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="bg-white rounded-3xl p-8 shadow-lg border border-sky-mid/40 text-center flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-soft via-sky-mid to-slate-blue"></div>
+                        <div>
+                            <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-sky-soft flex items-center justify-center text-slate-blue">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3v18m-6-12h12"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-2xl text-chestnut mb-2">Christening Ceremony</h3>
+                            <p class="text-xs uppercase tracking-widest text-slate-blue font-bold mb-4">Holy Baptism</p>
+                            <div class="space-y-2 text-mocha text-sm sm:text-base">
+                                <p><strong class="text-chestnut">Date:</strong> Sunday, January 31, 2027</p>
+                                <p><strong class="text-chestnut">Time:</strong> 9:00 AM</p>
+                                <p><strong class="text-chestnut">Venue:</strong> La Resurreccion Parish Church<br>Victoria, Laguna</p>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=La+Resurreccion+Parish+Church+Victoria+Laguna" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-full bg-sky-soft hover:bg-slate-blue text-slate-dark hover:text-white text-xs uppercase tracking-widest font-bold transition-colors duration-300">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                Open in Google Maps
+                            </a>
+                        </div>
+                        <p class="text-xs text-mocha/75 italic mt-6 pt-4 border-t border-sky-soft">
+                            Please arrive 15–20 minutes early for seating and registration.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 shadow-lg border border-tan/60 text-center flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-tan via-mocha to-chestnut"></div>
+                        <div>
+                            <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-sand flex items-center justify-center text-mocha">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-display text-2xl text-chestnut mb-2">1st Birthday Reception</h3>
+                            <p class="text-xs uppercase tracking-widest text-mocha font-bold mb-4">Program Proper</p>
+                            <div class="space-y-2 text-mocha text-sm sm:text-base">
+                                <p><strong class="text-chestnut">Date:</strong> Sunday, January 31, 2027</p>
+                                <p><strong class="text-chestnut">Time:</strong> To follow after the ceremony</p>
+                                <p><strong class="text-chestnut">Venue:</strong> Shah Ville Resort<br>Banca-Banca, Victoria, Laguna</p>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Shah+Ville+Resort+Banca+Banca+Victoria+Laguna" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-full bg-sand hover:bg-mocha text-chestnut hover:text-white text-xs uppercase tracking-widest font-bold transition-colors duration-300">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                Open in Google Maps
+                            </a>
+                        </div>
+                        <p class="text-xs text-mocha/75 italic mt-6 pt-4 border-t border-sand">
+                            Join us for food, laughter, games, and cake cutting!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dress Code Palette Card -->
+                <div class="mt-8 bg-white/95 rounded-2xl p-6 shadow-md border border-sky-mid/30 text-center">
+                    <h4 class="font-display text-xl text-chestnut mb-2">Color Theme &amp; Dress Code</h4>
+                    <p class="text-sm text-mocha mb-5">
+                        We encourage our guests to wear comfortable, semi-formal attire in <strong class="text-chestnut">Sky Blue to Warm Brown</strong> tones:
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="w-9 h-9 rounded-full bg-[#DCEAF5] border border-slate-blue/20 shadow-inner"></span>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-blue font-bold">Sky Blue</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="w-9 h-9 rounded-full bg-[#466987] border border-slate-dark/20 shadow-inner"></span>
+                            <span class="text-[11px] uppercase tracking-wider text-slate-blue font-bold">Slate Blue</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="w-9 h-9 rounded-full bg-[#F7F2EC] border border-tan shadow-inner"></span>
+                            <span class="text-[11px] uppercase tracking-wider text-mocha font-bold">Cream</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="w-9 h-9 rounded-full bg-[#C7B299] border border-mocha/20 shadow-inner"></span>
+                            <span class="text-[11px] uppercase tracking-wider text-mocha font-bold">Taupe</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="w-9 h-9 rounded-full bg-[#6E523D] border border-chestnut/20 shadow-inner"></span>
+                            <span class="text-[11px] uppercase tracking-wider text-chestnut font-bold">Mocha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4B. PROGRAM FLOW & POOL PARTY SECTION -->
+        <section id="program" class="py-16 sm:py-24 px-4 bg-gradient-to-b from-warm-cream/70 to-sky-soft/35 border-b border-sky-mid/30 scroll-mt-16">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <p class="text-xs uppercase tracking-[0.3em] text-slate-blue font-bold mb-2">The Game Plan</p>
+                    <h2 class="font-display text-3xl sm:text-4xl text-chestnut">Schedule &amp; After Party</h2>
+                    <p class="text-sm sm:text-base text-mocha max-w-2xl mx-auto mt-3">
+                        First, the blessing. Next, the feast and magic. Finally, the splash zone. Pace yourselves&mdash;it&rsquo;s a full day of celebrating Archer.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-8" role="tablist" aria-label="Program phase filter">
+                    <button type="button" data-phase="all" class="phase-btn px-4 py-2 rounded-full text-xs uppercase tracking-widest font-bold bg-slate-blue text-white shadow-sm transition cursor-pointer">Full Itinerary</button>
+                    <button type="button" data-phase="celebration" class="phase-btn px-4 py-2 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-mocha border border-sky-mid/40 hover:bg-sky-soft/60 transition cursor-pointer">The Main Event</button>
+                    <button type="button" data-phase="afterparty" class="phase-btn px-4 py-2 rounded-full text-xs uppercase tracking-widest font-bold bg-white text-mocha border border-tan/60 hover:bg-sand transition cursor-pointer">Pool &amp; Chill</button>
+                </div>
+
+                <!-- Timeline Cards -->
+                <div class="relative space-y-4 before:content-[''] before:hidden sm:before:block before:absolute before:left-6 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-sky-mid before:via-tan before:to-mocha">
+                    <div class="program-card relative sm:pl-16 bg-white/95 rounded-2xl p-5 sm:p-6 shadow-md border border-sky-mid/35 transition" data-phase="celebration">
+                        <span class="hidden sm:flex absolute left-2.5 top-6 w-7 h-7 rounded-full bg-sky-soft border-2 border-slate-blue text-slate-blue text-xs font-bold items-center justify-center">1</span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                            <h3 class="font-display text-xl text-chestnut">The Official Blessing</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-slate-blue font-bold">9:00 AM &bull; Parish Church</span>
+                        </div>
+                        <p class="text-sm text-mocha">Holy Baptism at La Resurreccion Parish Church. Come ready with smiles, prayers, and your best &ldquo;don&rsquo;t wake the baby&rdquo; whisper.</p>
+                    </div>
+
+                    <div class="program-card relative sm:pl-16 bg-white/95 rounded-2xl p-5 sm:p-6 shadow-md border border-sky-mid/35 transition" data-phase="celebration">
+                        <span class="hidden sm:flex absolute left-2.5 top-6 w-7 h-7 rounded-full bg-sky-soft border-2 border-slate-blue text-slate-blue text-xs font-bold items-center justify-center">2</span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                            <h3 class="font-display text-xl text-chestnut">Grazing &amp; Curtain Call</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-slate-blue font-bold">Welcome &bull; Resort</span>
+                        </div>
+                        <p class="text-sm text-mocha">Grab a plate of bite-sized starters as you settle in at Shah Ville Resort. Good food first, microphones right after.</p>
+                    </div>
+
+                    <div class="program-card relative sm:pl-16 bg-white/95 rounded-2xl p-5 sm:p-6 shadow-md border border-tan/50 transition" data-phase="celebration">
+                        <span class="hidden sm:flex absolute left-2.5 top-6 w-7 h-7 rounded-full bg-sand border-2 border-mocha text-mocha text-xs font-bold items-center justify-center">3</span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                            <h3 class="font-display text-xl text-chestnut">The Birthday Feast</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-mocha font-bold">Midday</span>
+                        </div>
+                        <p class="text-sm text-mocha">Time to fill your plates properly. Diet plans are officially postponed for Archer&rsquo;s first trip around the sun.</p>
+                    </div>
+
+                    <div class="program-card relative sm:pl-16 bg-white/95 rounded-2xl p-5 sm:p-6 shadow-md border border-tan/50 transition" data-phase="celebration">
+                        <span class="hidden sm:flex absolute left-2.5 top-6 w-7 h-7 rounded-full bg-sand border-2 border-mocha text-mocha text-xs font-bold items-center justify-center">4</span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                            <h3 class="font-display text-xl text-chestnut">Tricks, Laughs &amp; Friendly Competition</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-mocha font-bold">Showtime</span>
+                        </div>
+                        <p class="text-sm text-mocha">A live magic show and crowd games with prizes up for grabs. Yes, competitive adults are very much welcome.</p>
+                    </div>
+
+                    <div class="program-card relative sm:pl-16 bg-white/95 rounded-2xl p-5 sm:p-6 shadow-md border border-tan/50 transition" data-phase="celebration">
+                        <span class="hidden sm:flex absolute left-2.5 top-6 w-7 h-7 rounded-full bg-sand border-2 border-mocha text-mocha text-xs font-bold items-center justify-center">5</span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                            <h3 class="font-display text-xl text-chestnut">Afternoon Tea &amp; Treats</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-mocha font-bold">Late Afternoon</span>
+                        </div>
+                        <p class="text-sm text-mocha">Light afternoon refreshments and sweet bites while everyone catches up and enjoys the breeze.</p>
+                    </div>
+
+                    <div class="program-card relative sm:pl-16 bg-gradient-to-r from-sky-soft/65 via-white to-sand/75 rounded-2xl p-5 sm:p-6 shadow-lg border-2 border-sky-mid/50 transition" data-phase="afterparty">
+                        <span class="hidden sm:flex absolute left-2.5 top-6 w-7 h-7 rounded-full bg-slate-blue border-2 border-white text-white text-xs font-bold items-center justify-center">6</span>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                            <h3 class="font-display text-xl text-chestnut">Poolside Karaoke &amp; Evening Unwind</h3>
+                            <span class="text-[11px] uppercase tracking-widest text-slate-blue font-bold">After Party</span>
+                        </div>
+                        <p class="text-sm text-mocha">
+                            Once the formal program wraps, the <strong class="text-chestnut">pool opens</strong> alongside <strong class="text-chestnut">open-mic karaoke</strong> and <strong class="text-chestnut">evening refreshments</strong>. Grab the mic, sing a favorite duet, and celebrate with family and friends.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pool Party Reminder Callout -->
+                <div class="mt-8 bg-white/95 rounded-2xl p-6 shadow-md border-l-4 border-slate-blue flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.22em] text-slate-blue font-bold mb-1">Dress for the Blessing, Pack for the Splash</p>
+                        <p class="text-sm sm:text-base text-mocha">
+                            The pool stays closed until the program wraps&mdash;so no early cannonballs! Bring your <strong class="text-chestnut">swimsuit or swim trunks</strong>, a towel, and a dry change of clothes if you&rsquo;re planning to jump in.
+                        </p>
+                    </div>
+                    <span class="shrink-0 px-4 py-2 rounded-full bg-sky-soft text-slate-dark text-xs uppercase tracking-wider font-bold">
+                        Pack Swimwear
+                    </span>
+                </div>
+            </div>
+        </section>
+
+                        <!-- 5. GOOGLE FORM RSVP SECTION -->
+        <section id="rsvp" class="py-16 sm:py-24 px-4 bg-white/55 border-t border-tan/35 scroll-mt-16">
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-xs uppercase tracking-[0.3em] text-slate-blue font-bold mb-2">Kindly Respond</p>
+                <h2 class="font-display text-3xl sm:text-4xl text-chestnut mb-3">RSVP &amp; Wishes</h2>
+                <p class="text-sm sm:text-base text-mocha max-w-xl mx-auto mb-8 leading-relaxed">
+                    Please confirm your attendance and leave a birthday or christening wish for Archer using our Google Form so all responses are collected in one place.
+                </p>
+
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-sky-mid/35">
+                    <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLScFlmrUDBZSEGi9touUW2qcJ08ZxWHQStCDv8BKMn9PYjdz3A/viewform?usp=publish-editor"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-2.5 px-8 py-4 btn-blue-brown text-white rounded-full font-sans text-sm uppercase tracking-widest font-bold shadow-lg transform hover:-translate-y-0.5"
+                    >
+                        Confirm Attendance (Google Form)
+                    </a>
+                    <p class="text-xs sm:text-sm text-mocha/90 mt-6 pt-5 border-t border-sand leading-relaxed">
+                        Having trouble with the form? You can still confirm by <strong class="text-chestnut">messaging or calling us directly</strong> with your name and headcount, having a <strong class="text-chestnut">family member include you</strong> in their RSVP, or sending a quick <strong class="text-chestnut">SMS/email</strong> with your attendance and wish for Archer.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FOOTER -->
+        <footer class="py-12 px-4 text-center border-t border-tan/40 bg-gradient-to-t from-sand/80 to-transparent">
+            <div class="accent-divider mb-4">
+                <span class="text-slate-blue text-sm">✦</span>
+            </div>
+            <p class="font-serif italic text-2xl text-chestnut mb-1">With love, Archer Keegan's Family</p>
+            <p class="text-xs uppercase tracking-[0.25em] text-slate-blue font-bold">January 31, 2027 &bull; Victoria, Laguna</p>
+        </footer>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-slate-dark/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <button id="lightbox-close" type="button" aria-label="Close image preview" class="absolute top-5 right-5 text-sky-soft hover:text-white bg-chestnut/60 hover:bg-chestnut rounded-full p-2.5 transition cursor-pointer">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Enlarged view" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl border-4 border-white object-contain">
+    </div>
+
+    <script>
+        function openInvitation() {
+            var overlay = document.getElementById('welcome-overlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                overlay.style.pointerEvents = 'none';
+                setTimeout(function () {
+                    overlay.style.display = 'none';
+                }, 400);
+            }
+            try {
+                if (typeof window.startBackgroundMusic === 'function') {
+                    window.startBackgroundMusic();
+                }
+            } catch (e) {}
+        }
+
+        try {
+            var openBtn = document.getElementById('open-invitation-btn');
+            if (openBtn) {
+                openBtn.addEventListener('click', openInvitation);
+            }
+        } catch (e) {}
+    </script>
+
+    <script>
+        var slides = [
+            { src: 'IMG_0574.jpg', caption: 'Blue Skies & Smiles', alt: 'Family portrait of Archer Keegan' },
+            { src: 'IMG_0518.jpg', caption: 'Wrapped in Love', alt: 'Mom and Dad with Archer Keegan' },
+            { src: 'IMG_0522.jpg', caption: 'Pure Joy', alt: 'Joyful smiling Archer Keegan' },
+            { src: 'IMG_0067.jpg', caption: 'Sweetest Blessing', alt: 'Archer Keegan milestone moment' },
+            { src: 'IMG_0305.jpg', caption: 'Cherished Memories', alt: 'Archer Keegan smiling warmly' },
+            { src: 'IMG_0203.jpg', caption: 'Little Gentleman', alt: 'Sweet portrait of Archer Keegan' },
+            { src: 'IMG_0526.jpg', caption: 'Together in Love', alt: 'Family moment with Archer Keegan' },
+            { src: 'IMG_0525.jpg', caption: 'Warm Family Smiles', alt: 'Happy family portrait with Archer Keegan' },
+            { src: 'IMG_0459.jpg', caption: 'Turning One Soon', alt: 'Archer Keegan portrait' },
+            { src: 'IMG_0229.jpg', caption: 'Precious Smile', alt: 'Archer Keegan photo 0229' },
+            { src: 'IMG_0281.jpg', caption: 'Little Star', alt: 'Archer Keegan photo 0281' },
+            { src: 'IMG_0263.jpg', caption: 'Happy Moments', alt: 'Archer Keegan photo 0263' },
+            { src: 'IMG_0302.jpg', caption: 'Bright Eyes', alt: 'Archer Keegan photo 0302' },
+            { src: 'IMG_0300.jpg', caption: 'Growing Up So Fast', alt: 'Archer Keegan photo 0300' },
+            { src: 'IMG_0021.jpg', caption: 'Tiny Blessing', alt: 'Archer Keegan photo 0021' },
+            { src: 'IMG_0012.jpg', caption: 'So Loved', alt: 'Archer Keegan photo 0012' },
+            { src: 'IMG_0004.jpg', caption: 'Where It All Began', alt: 'Archer Keegan photo 0004' }
+        ];
+
+        // 1. Live Countdown Timer
+        try {
+            var targetDate = new Date('2027-01-31T09:00:00').getTime();
+            function updateCountdown() {
+                var now = new Date().getTime();
+                var distance = targetDate - now;
+
+                var daysEl = document.getElementById('cd-days');
+                var hoursEl = document.getElementById('cd-hours');
+                var minsEl = document.getElementById('cd-minutes');
+                var secsEl = document.getElementById('cd-seconds');
+                var msgEl = document.getElementById('countdown-message');
+
+                if (distance <= 0) {
+                    if (daysEl) daysEl.textContent = '00';
+                    if (hoursEl) hoursEl.textContent = '00';
+                    if (minsEl) minsEl.textContent = '00';
+                    if (secsEl) secsEl.textContent = '00';
+                    if (msgEl) msgEl.classList.remove('hidden');
+                    return;
+                }
+
+                var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minsEl) minsEl.textContent = String(minutes).padStart(2, '0');
+                if (secsEl) secsEl.textContent = String(seconds).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        } catch (e) {}
+
+        // 2. Ambient Floating Sparkles
+        try {
+            var ambientContainer = document.getElementById('ambient-container');
+            if (ambientContainer) {
+                var items = [
+                    { sym: '✦', cls: 'text-sky-mid/60' },
+                    { sym: '·', cls: 'text-slate-blue/50' },
+                    { sym: '✦', cls: 'text-tan/70' },
+                    { sym: '◦', cls: 'text-sky-mid/50' },
+                    { sym: '·', cls: 'text-mocha/40' }
+                ];
+                for (var i = 0; i < 18; i++) {
+                    var el = document.createElement('span');
+                    var pick = items[i % items.length];
+                    el.className = 'floating-element ' + pick.cls + ' select-none';
+                    el.textContent = pick.sym;
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (12 + Math.random() * 16) + 'px';
+                    el.style.animationDuration = (14 + Math.random() * 16) + 's';
+                    el.style.animationDelay = (-Math.random() * 20) + 's';
+                    ambientContainer.appendChild(el);
+                }
+            }
+        } catch (e) {}
+
+        // 3. Web Audio API Background Music
+        try {
+            var audioCtx = null;
+            var isMusicPlaying = false;
+            var musicTimer = null;
+            var noteIndex = 0;
+            var musicToggleBtn = document.getElementById('music-toggle');
+            var musicStatusText = document.getElementById('music-status-text');
+            var customMp3 = document.getElementById('custom-mp3');
+
+            var melodyNotes = [
+                { f: 261.63, d: 0.7 }, { f: 329.63, d: 0.7 }, { f: 392.00, d: 0.9 }, { f: 523.25, d: 1.1 },
+                { f: 493.88, d: 0.7 }, { f: 392.00, d: 0.7 }, { f: 329.63, d: 1.0 },
+                { f: 220.00, d: 0.7 }, { f: 261.63, d: 0.7 }, { f: 329.63, d: 0.9 }, { f: 440.00, d: 1.1 },
+                { f: 392.00, d: 0.8 }, { f: 349.23, d: 0.8 }, { f: 329.63, d: 1.0 },
+                { f: 174.61, d: 0.7 }, { f: 261.63, d: 0.7 }, { f: 349.23, d: 0.9 }, { f: 440.00, d: 1.1 },
+                { f: 392.00, d: 0.8 }, { f: 329.63, d: 0.8 }, { f: 293.66, d: 1.1 },
+                { f: 196.00, d: 0.7 }, { f: 293.66, d: 0.7 }, { f: 392.00, d: 0.9 }, { f: 493.88, d: 1.2 },
+                { f: 523.25, d: 1.6 }
+            ];
+
+            function playSoftNote(freq, duration) {
+                if (!audioCtx || !isMusicPlaying) return;
+                try {
+                    var osc = audioCtx.createOscillator();
+                    var gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + duration + 0.05);
+                } catch (err) {}
+            }
+
+            function scheduleNextNote() {
+                if (!isMusicPlaying) return;
+                var n = melodyNotes[noteIndex % melodyNotes.length];
+                playSoftNote(n.f, n.d * 1.4);
+                noteIndex++;
+                musicTimer = setTimeout(scheduleNextNote, n.d * 780);
+            }
+
+            function updateMusicUI() {
+                if (!musicToggleBtn) return;
+                if (isMusicPlaying) {
+                    musicToggleBtn.classList.remove('paused');
+                    if (musicStatusText) musicStatusText.textContent = 'Playing';
+                } else {
+                    musicToggleBtn.classList.add('paused');
+                    if (musicStatusText) musicStatusText.textContent = 'For This Child';
+                }
+            }
+
+            window.startBackgroundMusic = function () {
+                if (isMusicPlaying) return;
+                try {
+                    if (customMp3) {
+                        customMp3.play().then(function () {
+                            isMusicPlaying = true;
+                            updateMusicUI();
+                        }).catch(function () {});
+                        return;
+                    }
+                    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    isMusicPlaying = true;
+                    updateMusicUI();
+                    scheduleNextNote();
+                } catch (e) {}
+            };
+
+            window.stopBackgroundMusic = function () {
+                isMusicPlaying = false;
+                if (musicTimer) {
+                    clearTimeout(musicTimer);
+                    musicTimer = null;
+                }
+                if (customMp3) {
+                    try { customMp3.pause(); } catch (e) {}
+                }
+                updateMusicUI();
+            };
+
+            if (musicToggleBtn) {
+                musicToggleBtn.addEventListener('click', function () {
+                    if (isMusicPlaying) {
+                        window.stopBackgroundMusic();
+                    } else {
+                        window.startBackgroundMusic();
+                    }
+                });
+            }
+        } catch (e) {}
+
+        // 4. Interactive Auto-Playing Photo Slideshow & Lightbox
+        try {
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImg = document.getElementById('lightbox-img');
+            var lightboxClose = document.getElementById('lightbox-close');
+
+            function openLightbox(src, alt) {
+                if (!lightbox || !lightboxImg) return;
+                lightboxImg.src = src;
+                lightboxImg.alt = alt || 'Archer Keegan Photo';
+                lightbox.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                if (!lightbox) return;
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.gallery-item img').forEach(function (img) {
+                img.addEventListener('click', function () {
+                    openLightbox(img.src, img.alt);
+                });
+            });
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', function (e) {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+                    closeLightbox();
+                }
+            });
+
+            var slideshowViewport = document.getElementById('slideshow-viewport');
+            var slideDotsContainer = document.getElementById('slide-dots');
+            var slideCounter = document.getElementById('slide-counter');
+            var slideCaption = document.getElementById('slide-caption');
+            var slidePrevBtn = document.getElementById('slide-prev');
+            var slideNextBtn = document.getElementById('slide-next');
+            var slideAutoplayBtn = document.getElementById('slide-autoplay-toggle');
+            var slidePauseIcon = document.getElementById('slide-pause-icon');
+            var slidePlayIcon = document.getElementById('slide-play-icon');
+            var slideAutoplayLabel = document.getElementById('slide-autoplay-label');
+
+            var currentSlide = 0;
+            var isAutoplay = true;
+            var autoplayInterval = null;
+            var slideElements = [];
+            var dotElements = [];
+
+            if (slideshowViewport && slideDotsContainer && slides.length > 0) {
+                slides.forEach(function (slide, index) {
+                    var slideDiv = document.createElement('div');
+                    slideDiv.className = 'slide-item cursor-pointer' + (index === 0 ? ' active-slide' : '');
+
+                    var img = document.createElement('img');
+                    img.src = slide.src;
+                    img.alt = slide.alt;
+                    img.className = 'w-full h-full object-contain object-center bg-sky-soft/30';
+                    img.onerror = function () {
+                        this.src = 'https://placehold.co/960x600/DCEAF5/466987?text=' + encodeURIComponent(slide.src);
+                    };
+                    img.addEventListener('click', function () {
+                        openLightbox(img.src, img.alt);
+                    });
+
+                    slideDiv.appendChild(img);
+                    slideshowViewport.insertBefore(slideDiv, slideshowViewport.firstChild);
+                    slideElements.push(slideDiv);
+
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', 'Go to photo ' + (index + 1));
+                    dot.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer ' +
+                        (index === 0 ? 'w-7 bg-slate-blue' : 'w-2.5 bg-tan/70 hover:bg-mocha/70');
+                    dot.addEventListener('click', function () {
+                        goToSlide(index);
+                        resetAutoplayTimer();
+                    });
+                    slideDotsContainer.appendChild(dot);
+                    dotElements.push(dot);
+                });
+
+                function goToSlide(index) {
+                    slideElements[currentSlide].classList.remove('active-slide');
+                    dotElements[currentSlide].className = 'h-2.5 w-2.5 rounded-full transition-all duration-300 cursor-pointer bg-tan/70 hover:bg-mocha/70';
+
+                    currentSlide = (index + slides.length) % slides.length;
+
+                    slideElements[currentSlide].classList.add('active-slide');
+                    dotElements[currentSlide].className = 'h-2.5 w-7 rounded-full transition-all duration-300 cursor-pointer bg-slate-blue';
+                    if (slideCounter) slideCounter.textContent = (currentSlide + 1) + ' / ' + slides.length;
+                    if (slideCaption) slideCaption.textContent = slides[currentSlide].caption;
+                }
+
+                function startAutoplayTimer() {
+                    if (autoplayInterval) clearInterval(autoplayInterval);
+                    if (!isAutoplay) return;
+                    autoplayInterval = setInterval(function () {
+                        goToSlide(currentSlide + 1);
+                    }, 4000);
+                }
+
+                function resetAutoplayTimer() {
+                    if (isAutoplay) startAutoplayTimer();
+                }
+
+                if (slidePrevBtn) {
+                    slidePrevBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        goToSlide(currentSlide - 1);
+                        resetAutoplayTimer();
+                    });
+                }
+
+                if (slideNextBtn) {
+                    slideNextBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        goToSlide(currentSlide + 1);
+                        resetAutoplayTimer();
+                    });
+                }
+
+                if (slideAutoplayBtn) {
+                    slideAutoplayBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        isAutoplay = !isAutoplay;
+                        if (isAutoplay) {
+                            if (slidePauseIcon) slidePauseIcon.classList.remove('hidden');
+                            if (slidePlayIcon) slidePlayIcon.classList.add('hidden');
+                            if (slideAutoplayLabel) slideAutoplayLabel.textContent = 'Pause';
+                            slideAutoplayBtn.setAttribute('aria-label', 'Pause slideshow');
+                            startAutoplayTimer();
+                        } else {
+                            if (slidePauseIcon) slidePauseIcon.classList.add('hidden');
+                            if (slidePlayIcon) slidePlayIcon.classList.remove('hidden');
+                            if (slideAutoplayLabel) slideAutoplayLabel.textContent = 'Play';
+                            slideAutoplayBtn.setAttribute('aria-label', 'Play slideshow');
+                            if (autoplayInterval) clearInterval(autoplayInterval);
+                        }
+                    });
+                }
+
+                var touchStartX = 0;
+                var touchEndX = 0;
+                slideshowViewport.addEventListener('touchstart', function (e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                slideshowViewport.addEventListener('touchend', function (e) {
+                    touchEndX = e.changedTouches[0].screenX;
+                    var diff = touchStartX - touchEndX;
+                    if (Math.abs(diff) > 40) {
+                        goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+                        resetAutoplayTimer();
+                    }
+                }, { passive: true });
+
+                startAutoplayTimer();
+            }
+        } catch (e) {}
+    </script>
+    <script>
+        (function () {
+            var buttons = document.querySelectorAll('.phase-btn');
+            var cards = document.querySelectorAll('.program-card');
+            if (!buttons.length || !cards.length) return;
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var phase = btn.getAttribute('data-phase');
+
+                    buttons.forEach(function (b) {
+                        var active = b === btn;
+                        b.className = 'phase-btn px-4 py-2 rounded-full text-xs uppercase tracking-widest font-bold transition cursor-pointer ' +
+                            (active
+                                ? 'bg-slate-blue text-white shadow-sm'
+                                : 'bg-white text-mocha border border-sky-mid/40 hover:bg-sky-soft/60');
+                    });
+
+                    cards.forEach(function (card) {
+                        var cardPhase = card.getAttribute('data-phase');
+                        if (phase === 'all' || cardPhase === phase) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        })();
+
+        (function () {
+            var sections = ['home', 'message', 'gallery', 'details', 'program', 'rsvp'];
+            var tabs = document.querySelectorAll('.nav-tab');
+            if (!tabs.length) return;
+
+            function setActiveTab(id) {
+                tabs.forEach(function (tab) {
+                    var isMatch = tab.getAttribute('data-nav') === id;
+                    if (isMatch) {
+                        tab.classList.add('bg-slate-blue', 'text-white');
+                        tab.classList.remove('text-mocha', 'hover:bg-sky-soft/60');
+                    } else {
+                        tab.classList.remove('bg-slate-blue', 'text-white');
+                        tab.classList.add('text-mocha', 'hover:bg-sky-soft/60');
+                    }
+                });
+            }
+
+            function onScroll() {
+                var scrollPos = window.scrollY + 140;
+                var current = 'home';
+                sections.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el && el.offsetTop <= scrollPos) {
+                        current = id;
+                    }
+                });
+                setActiveTab(current);
+            }
+
+            setActiveTab('home');
+            window.addEventListener('scroll', onScroll, { passive: true });
+        })();
+    </script>
+</body>
+</html>
